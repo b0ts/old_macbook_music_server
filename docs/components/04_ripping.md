@@ -69,19 +69,34 @@ mount | grep '/Volumes/Public'
 test -d /Volumes/Public/MusicLibrary && test -w /Volumes/Public/MusicLibrary
 ```
 
-Copy only the approved album from `Tagged` into `/Volumes/Public/MusicLibrary`. Stop if the artist or album directory already exists unexpectedly. Ask Plex to scan the affected library, then check the Plex log and play at least the first, middle and last track. Check track order, grouping, artwork and multi-disc behavior. Sonos indexing is a separate check.
+Copy only the approved album from `Tagged` into `/Volumes/Public/MusicLibrary`. Stop if the artist or album directory already exists unexpectedly. Because Public is an SMB-mounted MyCloud share, make the published album readable by Plex after copying:
+
+```bash
+chmod 755 "/Volumes/Public/MusicLibrary/<Album Artist>" "/Volumes/Public/MusicLibrary/<Album Artist>/<Album>"
+find "/Volumes/Public/MusicLibrary/<Album Artist>/<Album>" -type f -exec chmod 644 {} +
+```
+
+Ask Plex to scan the affected library, then check the Plex log and play at least the first, middle and last track. Check track order, grouping, artwork and multi-disc behavior. Sonos indexing is a separate check.
 
 Do not add `/Users/plex/Music/Rips` as a second Plex library source. It is staging only; the existing Plex library remains rooted at the organized Public tree.
 
 ### If Plex shows an empty Music library
 
-If the Music page shows **Manage Libraries** instead of artists or albums, open **Manage Libraries**, select the existing **Music** library, choose **Edit**, and add this folder:
+If the Music page shows **Manage Libraries** instead of artists or albums, first select the i7's **Plex Media Server** under **More** in Plex Web, then open **Manage Libraries**, select the existing **Music** library, choose **Edit**, and confirm this folder is present:
 
 ```text
 /Volumes/Public/MusicLibrary
 ```
 
-Save the library, run **Scan Library Files**, and wait for the scan to finish. Do not create a second Music library and do not add the private `Rips` staging folder. The Public path is the intended Plex source.
+Save the library, run **Scan Library Files**, and wait for the scan to finish. If the scan completes but the library is still empty, confirm the new FLAC is readable as the `plex` account, then force a scan from the i7:
+
+```bash
+TOKEN=$(cat "$HOME/Library/Application Support/Plex Media Server/.LocalAdminToken")
+curl -G -H "X-Plex-Token: $TOKEN" --data-urlencode 'force=1' \
+  'http://127.0.0.1:32400/library/sections/<Music section key>/refresh'
+```
+
+Refresh Plex Web and select the i7 server again after the scan. Do not create a second Music library and do not add the private `Rips` staging folder. The Public path is the intended Plex source.
 
 ## Step 5 — Record the trial
 
@@ -95,7 +110,8 @@ Time Machine protects the i7's local staging folders according to its normal sel
 - Rip result: 12 FLAC tracks and `Take It Easy.log`; the XLD rip completed.
 - Picard result: matched release, organized folders, embedded tags and `cover.jpg` under `Tagged/Collie Buddz/Take It Easy/`.
 - Plex publication: copied to `/Volumes/Public/MusicLibrary/Collie Buddz/Take It Easy/`; 12 FLAC files and one cover image verified.
-- Remaining check: scan the Plex music library and play the first, middle and last tracks before approving the workflow for more discs.
+- Plex scan result: after confirming the MyCloud SMB mount and forcing a scan, Plex indexed Collie Buddz, *Take It Easy*, and its tracks from `/Volumes/Public/MusicLibrary`.
+- Remaining check: refresh Plex Web on the i7 server and play the first, middle and last tracks before approving the workflow for more discs.
 
 ## Step 6 — Repeat for multiple CDs
 
