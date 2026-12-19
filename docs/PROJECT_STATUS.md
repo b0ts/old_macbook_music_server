@@ -6,6 +6,8 @@ The [December 18 handoff](reference/music_server_handoff.md) reports working NAS
 
 The i7's APFS container has three dedicated volumes: `MusicServerBackup` for Plex music server backups, `NASBackup` for the NAS shares, and `XubuntuBackup` for the Xubuntu/Ubuntu Home Assistant machine. See [storage and the three-volume layout](components/01_storage.md).
 
+Time Machine is configured on `MusicServerBackup` with a single 06:00 daily launchd-triggered backup. The manual launchd test passed with exit code 0 and a new backup at 06:32:29. See the [daily Time Machine how-to](reference/timemachine_daily_backup_installation.md).
+
 ## Next actions
 
 1. On the Intel server, inspect Plex’s automatic trash setting before another scan. Record the current value and how Public mounts and Plex starts in [operations](06_operations_and_maintenance.md).
@@ -24,3 +26,4 @@ The i7's APFS container has three dedicated volumes: `MusicServerBackup` for Ple
 
 - December 18, 2026, 22:50 PST — After user-enabled bash Full Disk Access, run `2026-12-18_223214-10099` succeeded for Public and oem on first attempts; launchd exit 0. Public transferred 0 files; oem transferred 10 files (481,078,953 bytes of reported file size). Daily 02:00 schedule remains registered.
 - December 19, 2026 — Documented the i7 three-volume APFS layout: `MusicServerBackup` for Plex, `NASBackup` for the NAS shares, and `XubuntuBackup` for the Surface Pro Home Assistant backups.
+- December 19, 2026 — Replaced Time Machine's hourly automatic starts with the daily 06:00 launchd job. Manual test passed with exit code 0; 61.58 MB copied to `MusicServerBackup`.

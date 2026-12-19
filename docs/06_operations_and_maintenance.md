@@ -18,6 +18,8 @@ Initial NAS backups are complete per the user. Nightly incremental backup is ins
 
 Check the latest run in `~/Library/Logs/NASBackup.log` on the i7 for success on both shares and confirm launchd exit 0. Replaced files are retained under `/Volumes/NASBackup/_Versions`; neither versions nor logs are automatically pruned. No checksum tests, initial setup, backup deletion or Plex changes are authorized for this continuation. Restore testing remains a separate future task.
 
+Time Machine is configured to use `/Volumes/MusicServerBackup`. The steady-state schedule is one daily backup at 06:00, after the 02:00 NAS and 03:00 Home Assistant jobs. The launchd job has passed a manual test with exit code 0. Follow the [daily Time Machine how-to](reference/timemachine_daily_backup_installation.md).
+
 ### 4. Check the network address
 
 Match the WD device and active interface to the router’s DHCP lease and reservation list. Compare with the previously observed 192.168.1.12 and the saved Sonos folder. Record any mismatch before proposing a network change.
