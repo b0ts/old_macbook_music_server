@@ -12,6 +12,7 @@ This is the controlled workflow for adding a CD to the Plex music library on the
 - The live Plex music destination is `/Volumes/Public/MusicLibrary`.
 - No optical drive or CD-ripping application was attached or installed during the initial setup check.
 - The first test disc, Collie Buddz — *Take It Easy*, was ripped successfully to 12 FLAC tracks and `Take It Easy.log` in `Incoming`. XLD's initial filename pattern included track, artist and title, but did not create the final album folders or artwork.
+- Picard successfully matched and organized the test disc into `Tagged/Collie Buddz/Take It Easy/`, with 12 FLAC tracks and `cover.jpg`; only the original XLD log remains in `Incoming`.
 
 ## What you need
 
@@ -50,6 +51,13 @@ If the disc does not appear, reseat the USB connection, use a powered hub if nee
 5. Save one confirmed track first. Close and reopen it, verify that the tags, embedded artwork and path are correct, then save the remaining confirmed tracks.
 6. Confirm the album appears under `/Users/plex/Music/Rips/Tagged/<Album Artist>/<Album>/`. Keep uncertain matches in `Rejected` until resolved.
 
+For the first test, the expected result is:
+
+```text
+/Users/plex/Music/Rips/Tagged/Collie Buddz/Take It Easy/01 Take It Easy.flac
+/Users/plex/Music/Rips/Tagged/Collie Buddz/Take It Easy/cover.jpg
+```
+
 A suitable layout is `Artist/Album/01 Track.flac`; preserve disc numbers for multi-disc releases. Do not overwrite an existing album without reviewing the edition and filenames first.
 
 ## Step 4 — Publish one reviewed album to Plex
@@ -70,6 +78,14 @@ Do not add `/Users/plex/Music/Rips` as a second Plex library source. It is stagi
 Record the disc, drive, ripper and version, output format, verification result, Picard release, destination path, Plex scan result and playback result in [test results](../04_test_results.md). Start with one ordinary album, then test one compilation such as Lilith Fair or KFOG before batch ripping.
 
 Time Machine protects the i7's local staging folders according to its normal selection. The approved album on Public is protected by the NAS backup job. Keep the disc until both the staged files and the Plex playback have been reviewed.
+
+## First-disc test record
+
+- Disc: Collie Buddz — *Take It Easy*.
+- Rip result: 12 FLAC tracks and `Take It Easy.log`; the XLD rip completed.
+- Picard result: matched release, organized folders, embedded tags and `cover.jpg` under `Tagged/Collie Buddz/Take It Easy/`.
+- Plex publication: copied to `/Volumes/Public/MusicLibrary/Collie Buddz/Take It Easy/`; 12 FLAC files and one cover image verified.
+- Remaining check: scan the Plex music library and play the first, middle and last tracks before approving the workflow for more discs.
 
 ## Step 6 — Repeat for multiple CDs
 
