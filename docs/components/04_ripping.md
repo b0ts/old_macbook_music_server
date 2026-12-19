@@ -11,6 +11,7 @@ This is the controlled workflow for adding a CD to the Plex music library on the
   - `/Users/plex/Music/Rips/Rejected`
 - The live Plex music destination is `/Volumes/Public/MusicLibrary`.
 - No optical drive or CD-ripping application was attached or installed during the initial setup check.
+- The first test disc, Collie Buddz — *Take It Easy*, was ripped successfully to 12 FLAC tracks and `Take It Easy.log` in `Incoming`. XLD's initial filename pattern included track, artist and title, but did not create the final album folders or artwork.
 
 ## What you need
 
@@ -42,11 +43,12 @@ If the disc does not appear, reseat the USB connection, use a powered hub if nee
 
 ## Step 3 — Match and tag in Picard
 
-1. Copy the rip to a disposable working folder if Picard's move or rename settings have not yet been tested.
-2. In Picard, disable automatic move and rename for the first trial. Load only this album, cluster it, use Lookup, and compare the selected release with the physical booklet.
+1. In Picard, choose **Add Files** and select the 12 FLAC files in `/Users/plex/Music/Rips/Incoming`. Do not add the `.log` file.
+2. Select the files, choose **Cluster**, then **Lookup**. Select the release that matches the physical *Take It Easy* booklet; do not accept a similarly named edition automatically.
 3. Confirm edition, disc number, track numbers, titles, album artist, individual artists and artwork. For compilations, preserve the shared album artist (often `Various Artists`) and each track's performer.
-4. Save one confirmed track, close and reopen it, and verify that the tags and path are correct. Then save the remaining confirmed tracks.
-5. Move the reviewed album into `/Users/plex/Music/Rips/Tagged`. Keep uncertain matches in `Rejected` until resolved.
+4. In Picard's **Options**, enable **Rename files** and **Move files**, set the destination to `/Users/plex/Music/Rips/Tagged`, and enable embedded cover art through the Cover Art Archive provider. Use the standard layout `Album Artist/Album/01 Title.flac`; preserve disc numbers for multi-disc releases.
+5. Save one confirmed track first. Close and reopen it, verify that the tags, embedded artwork and path are correct, then save the remaining confirmed tracks.
+6. Confirm the album appears under `/Users/plex/Music/Rips/Tagged/<Album Artist>/<Album>/`. Keep uncertain matches in `Rejected` until resolved.
 
 A suitable layout is `Artist/Album/01 Track.flac`; preserve disc numbers for multi-disc releases. Do not overwrite an existing album without reviewing the edition and filenames first.
 
@@ -68,3 +70,15 @@ Do not add `/Users/plex/Music/Rips` as a second Plex library source. It is stagi
 Record the disc, drive, ripper and version, output format, verification result, Picard release, destination path, Plex scan result and playback result in [test results](../04_test_results.md). Start with one ordinary album, then test one compilation such as Lilith Fair or KFOG before batch ripping.
 
 Time Machine protects the i7's local staging folders according to its normal selection. The approved album on Public is protected by the NAS backup job. Keep the disc until both the staged files and the Plex playback have been reviewed.
+
+## Step 6 — Repeat for multiple CDs
+
+Process one disc completely before starting the next. For each CD:
+
+1. In XLD, set a new empty output folder under `/Users/plex/Music/Rips/Incoming`, such as `Incoming/Artist - Album`.
+2. Confirm **FLAC**, **XLD Secure Ripper**, AccurateRip querying and the correct drive before pressing **Rip**.
+3. Rip the full disc and wait for the log to finish. Do not eject the disc while XLD is reading it.
+4. In Picard, add only that folder's FLAC files, match the correct release, download artwork, and move the reviewed result into `Tagged`.
+5. Publish only after the album passes the track-order, artwork and playback checks in Step 4. Then eject the disc and repeat with a new empty `Incoming` folder.
+
+Do not mix tracks from two CDs in one Picard cluster. For a multi-disc set, keep one album folder and retain disc numbers in the filenames and tags.

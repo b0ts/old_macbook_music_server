@@ -8,7 +8,7 @@ The i7's APFS container has three dedicated volumes: `MusicServerBackup` for Ple
 
 Time Machine is configured on `MusicServerBackup` with a single 06:00 daily launchd-triggered backup. The manual launchd test passed with exit code 0 and a new backup at 06:32:29. See the [daily Time Machine how-to](reference/timemachine_daily_backup_installation.md).
 
-CD-ripping staging is prepared on the i7 under `/Users/plex/Music/Rips/{Incoming,Tagged,Rejected}`. Picard is installed, but an optical drive and secure ripper still need to be attached and tested before any album is copied into `/Volumes/Public/MusicLibrary`. See [CD ripping and Plex import](components/04_ripping.md).
+CD-ripping staging is prepared on the i7 under `/Users/plex/Music/Rips/{Incoming,Tagged,Rejected}`. The first XLD test of Collie Buddz — *Take It Easy* produced 12 FLAC tracks and a rip log in `Incoming`; Picard metadata, artwork and Plex publication remain the next controlled steps. See [CD ripping and Plex import](components/04_ripping.md).
 
 ## Next actions
 
