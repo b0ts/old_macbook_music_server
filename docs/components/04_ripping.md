@@ -73,6 +73,16 @@ Copy only the approved album from `Tagged` into `/Volumes/Public/MusicLibrary`. 
 
 Do not add `/Users/plex/Music/Rips` as a second Plex library source. It is staging only; the existing Plex library remains rooted at the organized Public tree.
 
+### If Plex shows an empty Music library
+
+If the Music page shows **Manage Libraries** instead of artists or albums, open **Manage Libraries**, select the existing **Music** library, choose **Edit**, and add this folder:
+
+```text
+/Volumes/Public/MusicLibrary
+```
+
+Save the library, run **Scan Library Files**, and wait for the scan to finish. Do not create a second Music library and do not add the private `Rips` staging folder. The Public path is the intended Plex source.
+
 ## Step 5 — Record the trial
 
 Record the disc, drive, ripper and version, output format, verification result, Picard release, destination path, Plex scan result and playback result in [test results](../04_test_results.md). Start with one ordinary album, then test one compilation such as Lilith Fair or KFOG before batch ripping.
