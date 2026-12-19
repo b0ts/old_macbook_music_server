@@ -7,7 +7,7 @@
 | [Storage and migration](components/01_storage.md) | WD My Cloud Home, SMB 3.1.1, oem and Public shares |
 | [Server](components/02_plex.md) | Intel Core i7 MacBook Pro, macOS Sequoia 15.8.4, plex account, Plex Media Server, Chrome |
 | [Playback](components/03_playback.md) | Sonos local index and voice control, iPhone Plexamp, CarPlay and Roku Plex |
-| [Disc preparation](components/04_ripping.md) | Picard 3.0.6 installed, Apple USB SuperDrive trial pending |
+| [Disc preparation](components/04_ripping.md) | Picard installed, private i7 staging folders created, optical drive and secure ripper trial pending |
 | Development | M5 MacBook Pro, 24 GB unified memory, separate from the always-on server |
 
 ## Installation and recovery checklist

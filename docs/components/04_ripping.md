@@ -1,25 +1,70 @@
-# 4. Trial a CD and tag it in Picard
+# CD ripping and Plex import
+
+This is the controlled workflow for adding a CD to the Plex music library on the i7. Rip and tag into a private staging area first. Copy an album into the live Plex library only after the disc, tags, artwork and playback have been reviewed.
+
+## Current i7 state
+
+- MusicBrainz Picard is installed at `/Applications/MusicBrainz Picard.app`.
+- Private staging folders are ready:
+  - `/Users/plex/Music/Rips/Incoming`
+  - `/Users/plex/Music/Rips/Tagged`
+  - `/Users/plex/Music/Rips/Rejected`
+- The live Plex music destination is `/Volumes/Public/MusicLibrary`.
+- No optical drive or CD-ripping application was attached or installed during the initial setup check.
 
 ## What you need
 
-Proposed trial only. Picard 3.0.6 was installed and Lookup, Lookup in Browser and saving matches were tried. The drive, ripping application, format and full import sequence remain unverified.
+1. Apple USB SuperDrive or another compatible optical drive connected directly to the i7.
+2. A clean audio CD and its booklet or track list.
+3. A secure ripper that reports read errors and supports lossless FLAC output. On macOS, use a maintained secure-ripping application such as XLD, or another tool with AccurateRip-style verification. The ripper must write to `/Users/plex/Music/Rips/Incoming`; do not rip directly into `/Volumes/Public/MusicLibrary`.
+4. MusicBrainz Picard for matching and tagging.
 
-## Step 1 — Extract one ordinary album
+Keep the original disc until the final files have been reviewed and backed up. Existing MP3 files should remain unchanged; converting them to FLAC cannot restore lost detail.
 
-1. Connect the Apple USB SuperDrive to the chosen Mac. Check that a known disc appears and compare its track count with the sleeve.
-2. Choose an audio CD ripper with extraction reporting. Record the Mac, app version and encoder settings. Trial FLAC for new lossless masters if supported. Keep existing MP3s unchanged. Converting them to FLAC cannot restore lost detail.
-3. Choose a new empty staging folder outside both indexes. Extract the disc, review errors and durations and play the first and last tracks. Retain the untouched extraction. Resolve read errors before import.
+## Step 1 — Connect and identify the drive
 
-## Step 2 — Tag a disposable copy
+Connect the drive, insert a known audio CD, and confirm that macOS sees it:
 
-Inspect Picard’s rename and move settings and disable both for the first trial. Load only the copied album. Cluster it, use Lookup and compare the release with the sleeve using Lookup in Browser. Check edition, disc and track numbers, titles, artists and durations. For a partial match inspect unmatched tracks and competing releases individually. Leave doubtful tracks unsaved.
+```bash
+system_profiler SPUSBDataType SPDiscBurningDataType
+diskutil list
+```
 
-Save one confirmed track and reopen it to check tags and location. Then finish the matched album. Preview the intended layout, for example `MusicLibrary/ABBA/<Album>/01 Dancing Queen.mp3`. Preserve disc numbers on multi-disc releases.
+If the disc does not appear, reseat the USB connection, use a powered hub if needed and resolve the drive issue before installing or configuring a ripper. Do not use a data disc or a blank disc as the first test.
 
-## Step 3 — Repeat with a compilation
+## Step 2 — Rip one ordinary album
 
-Use Lilith Fair or KFOG. Keep the release’s shared album artist (often Various Artists) and each track’s own performer. Group by album artist and album, then disc and track. Verify that different performers remain together as one release in both indexes.
+1. Create a unique folder under `/Users/plex/Music/Rips/Incoming`, such as `Artist - Album`.
+2. Configure the ripper for secure extraction, FLAC, embedded or sidecar artwork as supported, and a readable log.
+3. Rip the complete disc. Record the application version, encoder settings, disc track count and any read or verification errors.
+4. Compare the number of tracks and approximate durations with the booklet. Play the first and last tracks from the staging folder.
+5. If the ripper reports an error, keep the extraction in `Incoming`, record the track and do not import the album. Try cleaning the disc or a second read before proceeding.
 
-## Step 4 — Publish one reviewed album
+## Step 3 — Match and tag in Picard
 
-After the backup and edit location are confirmed, check for an existing edition and filename collisions. Stop on conflicts. Copy only the approved new album to its agreed destination. If the local tree owns edits, verify the corresponding new album on Public before indexing. Refresh Plex and Sonos separately. Check track order, grouping, playback and voice advance. Record C01 and C02 in [results](../04_test_results.md) before batch work.
+1. Copy the rip to a disposable working folder if Picard's move or rename settings have not yet been tested.
+2. In Picard, disable automatic move and rename for the first trial. Load only this album, cluster it, use Lookup, and compare the selected release with the physical booklet.
+3. Confirm edition, disc number, track numbers, titles, album artist, individual artists and artwork. For compilations, preserve the shared album artist (often `Various Artists`) and each track's performer.
+4. Save one confirmed track, close and reopen it, and verify that the tags and path are correct. Then save the remaining confirmed tracks.
+5. Move the reviewed album into `/Users/plex/Music/Rips/Tagged`. Keep uncertain matches in `Rejected` until resolved.
+
+A suitable layout is `Artist/Album/01 Track.flac`; preserve disc numbers for multi-disc releases. Do not overwrite an existing album without reviewing the edition and filenames first.
+
+## Step 4 — Publish one reviewed album to Plex
+
+Before copying, confirm that the destination is still the intended mounted share:
+
+```bash
+mount | grep '/Volumes/Public'
+test -d /Volumes/Public/MusicLibrary && test -w /Volumes/Public/MusicLibrary
+```
+
+Copy only the approved album from `Tagged` into `/Volumes/Public/MusicLibrary`. Stop if the artist or album directory already exists unexpectedly. Ask Plex to scan the affected library, then check the Plex log and play at least the first, middle and last track. Check track order, grouping, artwork and multi-disc behavior. Sonos indexing is a separate check.
+
+Do not add `/Users/plex/Music/Rips` as a second Plex library source. It is staging only; the existing Plex library remains rooted at the organized Public tree.
+
+## Step 5 — Record the trial
+
+Record the disc, drive, ripper and version, output format, verification result, Picard release, destination path, Plex scan result and playback result in [test results](../04_test_results.md). Start with one ordinary album, then test one compilation such as Lilith Fair or KFOG before batch ripping.
+
+Time Machine protects the i7's local staging folders according to its normal selection. The approved album on Public is protected by the NAS backup job. Keep the disc until both the staged files and the Plex playback have been reviewed.
