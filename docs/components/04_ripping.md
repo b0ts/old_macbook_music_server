@@ -110,8 +110,10 @@ Time Machine protects the i7's local staging folders according to its normal sel
 - Rip result: 12 FLAC tracks and `Take It Easy.log`; the XLD rip completed.
 - Picard result: matched release, organized folders, embedded tags and `cover.jpg` under `Tagged/Collie Buddz/Take It Easy/`.
 - Plex publication: copied to `/Volumes/Public/MusicLibrary/Collie Buddz/Take It Easy/`; 12 FLAC files and one cover image verified.
-- Plex scan result: after confirming the MyCloud SMB mount and forcing a scan, Plex indexed Collie Buddz, *Take It Easy*, and its tracks from `/Volumes/Public/MusicLibrary`.
-- Remaining check: refresh Plex Web on the i7 server and play the first, middle and last tracks before approving the workflow for more discs.
+- Plex scan result: after rebooting the i7 to clear a duplicate Plex process, starting Plex in Chrome, and scanning the existing Music library, Plex displayed the previous CDs and the new Collie Buddz album from `/Volumes/Public/MusicLibrary`.
+- Remaining check: play the first, middle and last tracks before approving the workflow for more discs.
+
+If Plex shows an empty library even though the NAS files are visible, reboot the i7, start Plex once, select the i7's Plex server in Plex Web, and scan the existing Music library. Do not create a second library or change the NAS root path. A duplicate Plex process can leave the server unable to bind its port and can make the web view appear empty.
 
 ## Step 6 — Repeat for multiple CDs
 
