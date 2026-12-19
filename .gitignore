@@ -1,0 +1,15 @@
+.DS_Store
+._*
+
+# Local credentials and private runtime configuration
+.env
+.env.*
+!.env.example
+secrets.yaml
+*.pem
+*.key
+
+# Generated caches
+__pycache__/
+*.py[cod]
+.venv/
