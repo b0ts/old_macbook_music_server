@@ -80,6 +80,24 @@ Ask Plex to scan the affected library, then check the Plex log and play at least
 
 Do not add `/Users/plex/Music/Rips` as a second Plex library source. It is staging only; the existing Plex library remains rooted at the organized Public tree.
 
+## The 13-step desktop workflow
+
+Use this sequence for each disc after XLD and Picard have been configured:
+
+1. Insert the music CD. Confirm that it appears on the desktop or in Finder and that XLD opens automatically. The macOS **CDs & DVDs** setting can also show an **Eject** control in the menu bar.
+2. In XLD, choose **Open Audio CD**, select the new CD by name, wait for the pregap read to finish and confirm that the CD window lists the tracks.
+3. Click XLD's **Extract** icon. Wait for each track's progress bar and the final log dialog. If configured, XLD ejects the CD automatically after extraction.
+4. In Finder, open `/Users/plex/Music/Rips/Incoming`. Confirm that it contains one `.flac` per track and an `<Album Title>.log` file.
+5. Open MusicBrainz Picard, click **Add Files**, open `/Users/plex/Music/Rips/Incoming`, select only the `.flac` files and click **Open**. The tracks appear under **Unclustered Files**.
+6. Select **Unclustered Files** and click **Cluster**. Picard moves the tracks into a cluster named for the album.
+7. Select the album cluster, review its details, click **Show more details**, confirm the album and artist names, then click **Close**.
+8. Select the album and click **Lookup**. A matching release moves to **Title**. Click it and review the release details and cover art. Independent or uncommon releases may remain under **Clusters** when Picard cannot find a match.
+9. Select the matched album under **Title** and click **Save**. If there is no match, select the album under **Clusters** and click **Save**. Picard writes the reviewed result to the configured `Tagged` folder.
+10. In Finder, open `/Users/plex/Music/Rips/Tagged` and confirm the structure is `Artist/Album/track.flac`, with one FLAC for each track and the expected artwork.
+11. Copy the reviewed artist/album folder from `Tagged` to `/Volumes/Public/MusicLibrary/`. Confirm that the new folder and FLAC files appear there. If `cover.jpg` is missing, add artwork from a legitimate artist or album source beside the FLAC files.
+12. In Plex Web, select the i7's Plex server, open **Music**, choose the three-dot **Actions** menu, select **Scan Library Files**, wait for the activity spinner to finish, then open the new artist and album and verify track order, artwork and playback.
+13. In Sonos, choose **Manage → Update Music Library Now**. Navigate to **Music Library → Artists → Artist → Album**, select one of the new songs and verify playback through the Sonos system.
+
 ### If Plex shows an empty Music library
 
 If the Music page shows **Manage Libraries** instead of artists or albums, first select the i7's **Plex Media Server** under **More** in Plex Web, then open **Manage Libraries**, select the existing **Music** library, choose **Edit**, and confirm this folder is present:
